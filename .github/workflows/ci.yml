@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   service:
     uses: ./.github/workflows/service-ci.yml
@@ -37,6 +41,13 @@ jobs:
       - uses: actions/checkout@v5
       - name: Documentation links
         run: python3 scripts/validate-docs.py
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Web UI rendering and sanitization tests
+        run: node --test scripts/web_ui.test.mjs
 
   hygiene:
     if: github.event_name == 'pull_request'

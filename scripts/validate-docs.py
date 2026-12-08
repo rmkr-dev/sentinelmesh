@@ -18,9 +18,6 @@ def main() -> int:
         if any(part in SKIP for part in path.parts):
             continue
         text = path.read_text(encoding="utf-8")
-        if text.count("```mermaid") != text.count("```") - text.replace("```mermaid", "").count("```"):
-            # Count mermaid fences by splitting. A mermaid block starts with ```mermaid and ends with ```.
-            pass
         fences = re.findall(r"```mermaid[\s\S]*?```", text)
         if text.count("```mermaid") != len(fences):
             errors.append(f"{path.relative_to(ROOT)}: unclosed mermaid fence")
