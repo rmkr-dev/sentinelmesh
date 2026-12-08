@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Escape all investigation UI fields (`target`, `incident_id`, `fault` names, `ai_status`), validate `grafana_url`/`jaeger_url` schemes, URL-encode dynamic API paths, add `node --test` UI regression tests, remove dead Mermaid check code in `scripts/validate-docs.py`, and add PR concurrency cancellation to CI.
 - The CI gate ignores the marker scanner's own word list, and config tests ignore `DATABASE_URL` from the integration job.
 - Alertmanager v4 webhooks, active-alert selection, token and OIDC roles, production config checks, Azure inventory polling, and a CI secret scan that fetches full history.
 - End-to-end tests drive the API and engine: a storage alert, function errors, a change, and resource health become one incident; a silence blocks that alert; Kubernetes evidence is limited to the matching service.
